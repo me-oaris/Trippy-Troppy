@@ -15,7 +15,7 @@
           "channel": 0
         }
       ],
-      "code": "// My next shader\n// Change anything, or clear it and start fresh.\nvoid mainImage( out vec4 fragColor, in vec2 fragCoord )\n{\n  vec2 uv = gl_FragCoord  iResolution.xy;\n}\n",
+      "code": "// My next shader\n// Change anything, or clear it and start fresh.\nvoid mainImage( out vec4 fragColor, in vec2 fragCoord )\n{\n  vec2 uv = fragCoord / iResolution.xy;\n\n  vec3 color = vec3(0.0);\n\n  fragColor = vec4(color,1.0);\n}\n",
       "name": "Image",
       "description": "",
       "type": "image"
