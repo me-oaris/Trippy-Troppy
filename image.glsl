@@ -1,10 +1,13 @@
-// My next shader
-// Change anything, or clear it and start fresh.
 void mainImage( out vec4 fragColor, in vec2 fragCoord )
 {
   vec2 uv = fragCoord / iResolution.xy;
+  uv.x += sin(uv.y * 8.0 + iTime * 3.0) * 0.14;
+  uv.y += cos(uv.x * 8.0 - iTime * 3.0) * 0.14;
 
-  vec3 color = vec3(0.0);
+  vec2 id = floor(uv * 12.0);
+  float chk = mod(id.x + id.y, 2.0);
 
-  fragColor = vec4(color,1.0);
+  vec3 colA = vec3(0.95, 0.35, 0.45);
+  vec3 colB = vec3(0.08, 0.10, 0.16);
+  fragColor = vec4(mix(colB, colA, chk), 1.0);
 }
